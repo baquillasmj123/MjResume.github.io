@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Info — Mj Baquillas</title>
+  <style>
+    :root{
+      --bg:#f9f9ff;
+      --accent:#f6c04d;
+      --accent2:#f04d4d;
+      --muted:#6d6d6d;
+      --shadow: rgba(0,0,0,0.08);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111;
+      animation:fadeIn 0.7s ease;
+      overflow-x:hidden;
+    }
+
+    .page{
+      max-width:900px;
+      margin:40px auto;
+      padding:30px;
+      position:relative;
+    }
+
+    h1{
+      font-size:48px;
+      margin-bottom:10px;
+      animation:slideDown 0.6s ease;
+      background: linear-gradient(90deg, #f6c04d, #f04d4d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 6px 25px var(--shadow);
+      margin-top:20px;
+      animation:fadeUp 0.6s ease;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 12px 35px var(--shadow);
+    }
+
+    .info-item{
+      margin-bottom:22px;
+    }
+
+    .label{
+      font-weight:600;
+      font-size:14px;
+      color:var(--muted);
+      display:inline-block;
+      margin-bottom:4px;
+      position:relative;
+    }
+
+    .label::after{
+      content:'';
+      display:block;
+      height:2px;
+      width:0;
+      background:var(--accent);
+      transition:width 0.3s;
+    }
+
+    .label:hover::after{
+      width:100%;
+    }
+
+    .value{
+      font-size:20px;
+      margin-top:4px;
+      transition:color 0.3s;
+    }
+
+    a{
+      color:#111;
+      text-decoration:none;
+      position:relative;
+    }
+
+    a:hover{
+      color:var(--accent2);
+    }
+
+    .back{
+      margin-top:30px;
+      display:inline-block;
+      padding:12px 28px;
+      border-radius:999px;
+      background:var(--accent);
+      font-weight:600;
+      box-shadow:0 6px 18px var(--shadow);
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .back::before{
+      content:'';
+      position:absolute;
+      width:120%;
+      height:0;
+      top:50%;
+      left:-10%;
+      background:rgba(255,255,255,0.2);
+      transform:translateY(-50%) rotate(25deg);
+      transition:all 0.5s;
+    }
+
+    .back:hover::before{
+      height:300%;
+    }
+
+    .back:hover{
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 10px 25px var(--shadow);
+    }
+
+    /* floating bubbles decoration */
+    .bubble{
+      position:absolute;
+      border-radius:50%;
+      opacity:0.2;
+      animation:float 8s infinite ease-in-out;
+    }
+    .bubble1{width:60px;height:60px;background:#f6c04d; top:-30px; left:10%;}
+    .bubble2{width:40px;height:40px;background:#f04d4d; top:150px; right:5%;}
+    .bubble3{width:80px;height:80px;background:#6ed3d6; bottom:50px; left:20%;}
+    .bubble4{width:50px;height:50px;background:#f6c04d; bottom:120px; right:15%;}
+
+    @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+    @media (max-width:820px){
+      h1{font-size:36px;}
+      .value{font-size:18px;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- floating bubbles -->
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+    <div class="bubble bubble4"></div>
+
+    <h1>Contact Information</h1>
+
+    <div class="card">
+      <div class="info-item">
+        <div class="label">Phone</div>
+        <div class="value">09942942200</div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:baquillasmj08@gmail.com">baquillasmj08@gmail.com</a></div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">Address</div>
+        <div class="value">Barangay Gimalas, Balayan, Batangas</div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">Follow Me</div>
+        <div class="value">Instagram: itsmjb -- Facebook: Mj Baquillas</div>
+      </div>
+    </div>
+
+    <a href="home.html" class="back">← Back to Home</a>
+  </div>
+</body>
+</html>
